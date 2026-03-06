@@ -1,20 +1,35 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+export interface Contact {
+  id: string;
+  name: string;
+  phone: string;
+  relationship: string;
+}
 
-export const users = pgTable("users", {
-  id: varchar("id")
-    .primaryKey()
-    .default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
+export interface SosEvent {
+  id: string;
+  timestamp: string;
+  latitude: number;
+  longitude: number;
+  mapsUrl: string;
+  audioAvailable: boolean;
+  synced: boolean;
+  resolvedAt?: string;
+}
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
+export interface DeviceSettings {
+  deviceName: string;
+  smsTemplate: string;
+  autoSendSms: boolean;
+}
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export interface CreateContactDto {
+  name: string;
+  phone: string;
+  relationship: string;
+}
+
+export interface CreateSosEventDto {
+  latitude: number;
+  longitude: number;
+  audioAvailable?: boolean;
+}
